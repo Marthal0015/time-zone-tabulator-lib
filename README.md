@@ -39,3 +39,10 @@ Naive datetimes are rejected with `ValueError`: an offset query without a refere
   - `all_infos(at=None) -> tuple[TimeZoneInfo, ...]` — every known zone's state, sorted by name.
 - `known_zones` — tuple of IANA zone names considered by default.
 - `TimezoneDataUnavailableError` — raised when the host has no tzdata for a requested zone.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
